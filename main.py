@@ -11,11 +11,18 @@ saturated charger / tabs / browser-history angles.
 """
 import os
 
+MAX_LINE_CHARS = 120
+
 LINE = "I die at 1% — still richer than your bank balance."
 
-assert 1 <= len(LINE) <= 120, len(LINE)
+assert 1 <= len(LINE) <= MAX_LINE_CHARS, len(LINE)
 
-out_dir = os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+def output_dir() -> str:
+    """Resolve the output directory, honouring local test overrides."""
+    return os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+
+
+out_dir = output_dir()
 os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
     f.write(LINE)
